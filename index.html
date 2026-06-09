@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Test jsPsych audio</title>
+
+  <!-- jsPsych -->
+  <script src="https://unpkg.com/jspsych@7.3.4"></script>
+  <link href="https://unpkg.com/jspsych@7.3.4/css/jspsych.css" rel="stylesheet" />
+
+  <!-- Plugin : audio + bouton -->
+  <script src="https://unpkg.com/@jspsych/plugin-audio-button-response@1.2.0"></script>
+
+  <!-- Plugin : bouton HTML pour l'écran d'accueil -->
+  <script src="https://unpkg.com/@jspsych/plugin-html-button-response@1.2.0"></script>
+
+  <style>
+    body {
+      background-color: white;
+    }
+
+    .jspsych-content {
+      max-width: 700px;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+
+    .jspsych-btn {
+      font-size: 20px;
+      padding: 12px 24px;
+      margin: 12px;
+    }
+  </style>
+</head>
+
+<body></body>
+
+<script>
+  const jsPsych = initJsPsych({
+    on_finish: function() {
+      // Affiche les données dans la console du navigateur
+      console.log(jsPsych.data.get().values());
+
+      // Affiche aussi les données sur la page à la fin
+      jsPsych.data.displayData();
+    }
+  });
+
+  const timeline = [];
+
+  const welcome = {
+    type: jsPsychHtmlButtonResponse,
+    stimulus: `
+      <h1>Expérience audio</h1>
+      <p>Vous allez écouter un son, puis répondre avec le bouton.</p>
+      <p>Assurez-vous que le son de votre ordinateur est activé.</p>
+    `,
+    choices: ["Commencer"]
+  };
+
+  timeline.push(welcome);
+
+  const audio_trial = {
+    type: jsPsychAudioButtonResponse,
+    stimulus: "stimuli/0000_A_DRY_DAY_K2_S4A18415_20250704_141000__rms0.100__chunk0008_fade.wav",
+    prompt: "<p>Écoutez le son, puis répondez.</p>",
+    choices: ["J'ai entendu le son"],
+    response_allowed_while_playing: false,
+    data: {
+      stimulus_name: "0000_A_DRY_DAY_K2_S4A18415_20250704_141000__rms0.100__chunk0008_fade.wav",
+      trial_type_custom: "audio_test"
+    }
+  };
+
+  timeline.push(audio_trial);
+
+  jsPsych.run(timeline);
+</script>
+</html>
